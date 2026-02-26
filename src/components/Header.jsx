@@ -1,8 +1,13 @@
-export default function Header({ vistaActual, cambiarVista }) {
+export default function Header({ vistaActual, cambiarVista, favoritosCount = 0 }) {
   return (
     <header className="header">
       <div className="header__inner">
-        <h1 className="header__title">Cinepolis de Temu</h1>
+        <div className="header__left">
+          <h1 className="header__title">Cinepolis de temu</h1>
+          <span className="badge" title="Películas favoritas">
+            ⭐ {favoritosCount}
+          </span>
+        </div>
 
         <nav className="nav">
           <span

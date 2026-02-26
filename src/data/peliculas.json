@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "titulo": "Interstellar",
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
+    "descripcion": "Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad."
+  },
+  {
+    "id": 2,
+    "titulo": "Oppenheimer",
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/4/4a/Oppenheimer_%28film%29.jpg",
+    "descripcion": "La historia del desarrollo de la bomba atómica y el impacto humano y político de su creación."
+  },
+  {
+    "id": 3,
+    "titulo": "Dune: Part Two",
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg",
+    "descripcion": "Paul Atreides une fuerzas con los Fremen para enfrentar el poder del Imperio."
+  },
+  {
+    "id": 4,
+    "titulo": "Inside Out 2",
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/f7/Inside_Out_2_poster.jpg",
+    "descripcion": "Riley enfrenta nuevos cambios y emociones aparecen para complicar su vida adolescente."
+  },
+  {
+    "id": 5,
+    "titulo": "Guardians of the Galaxy Vol. 3",
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/7/74/Guardians_of_the_Galaxy_Vol._3_poster.jpg",
+    "descripcion": "Los Guardianes enfrentan una misión peligrosa para salvar a uno de los suyos."
+  }
+]

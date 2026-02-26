@@ -1,47 +1,36 @@
+import { useEffect, useState } from 'react';
 import MovieCard from '../components/MovieCard.jsx';
+import peliculasData from '../data/peliculas.json';
 
-const FEATURED = [
-  {
-    id: 1,
-    title: 'Interstellar',
-    image:
-      'https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg',
-    synopsis:
-      'Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad.',
-  },
-  {
-    id: 2,
-    title: 'Spider-Man: Into the Spider-Verse',
-    image:
-      'https://upload.wikimedia.org/wikipedia/en/f/fa/Spider-Man_Into_the_Spider-Verse_poster.png',
-    synopsis:
-      'Miles Morales descubre que no es el único Spider-Man y se une a otros para salvar el multiverso.',
-  },
-  {
-    id: 3,
-    title: 'Dune: Part Two',
-    image:
-      'https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg',
-    synopsis:
-      'Paul Atreides une fuerzas con los Fremen para enfrentar el poder del Imperio.',
-  },
-  {
-    id: 4,
-    title: 'Inside Out 2',
-    image:
-      'https://upload.wikimedia.org/wikipedia/en/f/f7/Inside_Out_2_poster.jpg',
-    synopsis:
-      'Riley enfrenta nuevos cambios y emociones aparecen para complicar su vida adolescente.',
-  },
-];
+export default function Home({ onVerDetalle, onToggleFavorito, favoritosSet }) {
+  const [peliculas, setPeliculas] = useState([]);
 
-export default function Home({ onVerDetalle }) {
+  useEffect(() => {
+    let alive = true;
+
+    // Simula carga "dinámica" (async) aunque sea JSON local
+    Promise.resolve(peliculasData.slice(0, 4)).then((data) => {
+      if (alive) setPeliculas(data);
+    });
+
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <main className="page">
       <h2 className="page__title">Recomendadas</h2>
+
       <section className="grid" aria-label="Películas recomendadas">
-        {FEATURED.map((m) => (
-          <MovieCard key={m.id} title={m.title} image={m.image} onVerDetalle={() => onVerDetalle(m)} />
+        {peliculas.map((movie) => (
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            onVerDetalle={onVerDetalle}
+            onToggleFavorito={onToggleFavorito}
+            isFavorito={favoritosSet.has(movie.id)}
+          />
         ))}
       </section>
     </main>
